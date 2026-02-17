@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Share File - File Share{% endblock %}
+
+{% block content %}
+<h1>📁 File Share</h1>
+<p style="text-align: center; color: #666; margin-bottom: 30px;">Share files, photos, or URLs easily</p>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label>What do you want to share?</label>
+        <div class="radio-group">
+            <div class="radio-option">
+                <input type="radio" id="id_share_type_0" name="share_type" value="file" checked>
+                <label for="id_share_type_0">📄 File</label>
+            </div>
+            <div class="radio-option">
+                <input type="radio" id="id_share_type_1" name="share_type" value="photo">
+                <label for="id_share_type_1">🖼️ Photo</label>
+            </div>
+            <div class="radio-option">
+                <input type="radio" id="id_share_type_2" name="share_type" value="url">
+                <label for="id_share_type_2">🔗 URL</label>
+            </div>
+        </div>
+    </div>
+    
+    <div id="file-input" class="form-group">
+        <label for="id_file">Choose File</label>
+        <input type="file" id="id_file" name="file">
+    </div>
+    
+    <div id="photo-input" class="form-group hidden">
+        <label for="id_photo">Choose Photo</label>
+        <input type="file" id="id_photo" name="photo" accept="image/*">
+    </div>
+    
+    <div id="url-input" class="form-group hidden">
+        <label for="id_url">Enter URL</label>
+        <input type="url" id="id_url" name="url" placeholder="https://example.com">
+    </div>
+    
+    <button type="submit" class="btn">Share Now</button>
+</form>
+
+<div class="info-box">
+    <strong>💡 How it works:</strong><br>
+    • Same WiFi: Direct access without code<br>
+    • Different location: 4-digit code required<br>
+    • Files expire after 2 days
+</div>
+
+<div class="info-box" style="background: #e8f5e9; border-left-color: #4caf50; margin-top: 20px;">
+    <strong>📡 See What Others Shared:</strong><br>
+    On the same WiFi? View all shared items from your local network instantly!<br>
+    <a href="{% url 'local_shares' %}" style="display: inline-block; margin-top: 10px; color: #4caf50; font-weight: bold; text-decoration: none;">
+        👥 Browse Local Shares →
+    </a>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Show/hide input fields based on selection
+    const radioButtons = document.querySelectorAll('input[name="share_type"]');
+    const fileInput = document.getElementById('file-input');
+    const photoInput = document.getElementById('photo-input');
+    const urlInput = document.getElementById('url-input');
+    
+    radioButtons.forEach(radio => {
+        radio.addEventListener('change', function() {
+            fileInput.classList.add('hidden');
+            photoInput.classList.add('hidden');
+            urlInput.classList.add('hidden');
+            
+            if (this.value === 'file') {
+                fileInput.classList.remove('hidden');
+            } else if (this.value === 'photo') {
+                photoInput.classList.remove('hidden');
+            } else if (this.value === 'url') {
+                urlInput.classList.remove('hidden');
+            }
+        });
+    });
+</script>
+{% endblock %}

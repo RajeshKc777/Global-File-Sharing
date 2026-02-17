@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Share Successful - File Share{% endblock %}
+
+{% block content %}
+<h1>✅ Share Successful!</h1>
+
+<div class="code-display">
+    <p>Your Access Code</p>
+    <div class="code-number">{{ access_code }}</div>
+    <p>Share this code with others</p>
+</div>
+
+<div class="content-preview">
+    {% if shared_item.item_type == 'photo' %}
+        <h3>📷 Photo Preview</h3>
+        <img src="{{ shared_item.file.url }}" alt="Shared Photo" style="max-width: 100%; border-radius: 10px;">
+    {% elif shared_item.item_type == 'file' %}
+        <h3>📄 File Shared</h3>
+        <p style="font-size: 18px; color: #555; margin: 20px 0;">
+            <strong>Filename:</strong> {{ shared_item.original_filename }}
+        </p>
+    {% elif shared_item.item_type == 'url' %}
+        <h3>🔗 URL Shared</h3>
+        <p style="font-size: 18px; color: #555; margin: 20px 0;">
+            <strong>URL:</strong> {{ shared_item.url }}
+        </p>
+    {% endif %}
+</div>
+
+<div class="info-box">
+    <strong>📋 Share Information:</strong><br>
+    • <strong>Type:</strong> {{ shared_item.get_item_type_display }}<br>
+    • <strong>Created:</strong> {{ shared_item.created_at|date:"M d, Y H:i" }}<br>
+    • <strong>Expires:</strong> 2 days from now<br>
+    • <strong>Access Link:</strong> <a href="{% url 'access_content' code=access_code %}">Click here to view</a>
+</div>
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="{% url 'home' %}" class="btn">Share Another</a>
+</div>
+{% endblock %}

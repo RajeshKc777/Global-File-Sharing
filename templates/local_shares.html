@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Local Network Shares - File Share{% endblock %}
+
+{% block content %}
+<h1>📡 Local Network Shares</h1>
+
+<p style="text-align: center; color: #666; margin-bottom: 30px;">
+    See what others on your WiFi network have shared
+</p>
+
+{% if count > 0 %}
+    <div class="info-box" style="background: #d4edda; border-left-color: #28a745;">
+        <strong>✅ Connected to Local Network</strong><br>
+        Found {{ count }} shared item{{ count|pluralize }} from your network<br>
+        <small>Your IP: {{ current_ip }}</small>
+    </div>
+
+    <div style="margin-top: 30px;">
+        {% for item in shared_items %}
+        <div style="background: #f8f9fa; border-radius: 15px; padding: 25px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <span style="font-size: 2em;">
+                    {% if item.item_type == 'file' %}📄
+                    {% elif item.item_type == 'photo' %}🖼️
+                    {% else %}🔗
+                    {% endif %}
+                </span>
+                <span style="background: #667eea; color: white; padding: 5px 15px; border-radius: 20px; font-size: 14px; text-transform: uppercase;">
+                    {{ item.get_item_type_display }}
+                </span>
+            </div>
+
+            <h3 style="color: #333; margin-bottom: 10px;">
+                {% if item.item_type == 'url' %}
+                    URL Link
+                {% else %}
+                    {{ item.original_filename|default:"Unnamed File" }}
+                {% endif %}
+            </h3>
+
+            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">
+                <strong>Shared:</strong> {{ item.created_at|date:"M d, Y H:i" }}<br>
+                <strong>Code:</strong> <span style="font-family: monospace; background: #e9ecef; padding: 2px 8px; border-radius: 4px;">{{ item.access_code }}</span><br>
+                <strong>Expires:</strong> {{ item.created_at|date:"M d, Y" }} (2 days from share)
+            </p>
+
+            <div style="text-align: center; margin-top: 20px;">
+                {% if item.item_type == 'file' %}
+                    <a href="{% url 'download_file' item.access_code %}" class="download-btn">⬇️ Download File</a>
+                {% elif item.item_type == 'photo' %}
+                    <a href="{% url 'access_content' item.access_code %}" class="btn">🖼️ View Photo</a>
+                {% elif item.item_type == 'url' %}
+                    <a href="{{ item.url }}" target="_blank" class="url-link">🌐 Open Link</a>
+                {% endif %}
+            </div>
+
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="{% url 'access_content' item.access_code %}" style="color: #667eea; text-decoration: none; font-size: 14px;">
+                    View Details →
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="info-box" style="background: #fff3cd; border-left-color: #ffc107;">
+        <strong>⚠️ No Local Shares Found</strong><br>
+        No shared items detected from your current network.<br>
+        <small>Your IP: {{ current_ip }}</small>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 30px; background: #f8f9fa; border-radius: 15px;">
+        <p style="color: #666; margin-bottom: 20px;">
+            Be the first to share something on this network!
+        </p>
+        <a href="{% url 'home' %}" class="btn">📤 Share Now</a>
+    </div>
+{% endif %}
+
+<div style="text-align: center; margin-top: 40px;">
+    <a href="{% url 'home' %}" style="color: #667eea; text-decoration: none;">← Back to Home</a>
+</div>
+{% endblock %}

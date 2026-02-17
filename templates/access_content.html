@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Access Content - File Share{% endblock %}
+
+{% block content %}
+<h1>📂 Shared Content</h1>
+
+{% if same_network %}
+<div class="info-box" style="background: #d4edda; border-left-color: #28a745;">
+    <strong>✅ Direct Access:</strong> You are on the same network. No code required.
+</div>
+{% else %}
+<div class="info-box" style="background: #fff3cd; border-left-color: #ffc107;">
+    <strong>🔐 Verified Access:</strong> Code verified successfully.
+</div>
+{% endif %}
+
+<div class="content-preview" style="margin-top: 30px;">
+    {% if shared_item.item_type == 'photo' %}
+        <h2>🖼️ Photo</h2>
+        <img src="{{ shared_item.file.url }}" alt="Shared Photo" style="max-width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+        <br>
+        <a href="{% url 'download_file' code=shared_item.access_code %}" class="download-btn">📥 Download Photo</a>
+        
+    {% elif shared_item.item_type == 'file' %}
+        <h2>📄 File</h2>
+        <div style="background: #f8f9fa; padding: 30px; border-radius: 10px; margin: 20px 0;">
+            <p style="font-size: 20px; color: #333; margin-bottom: 10px;">
+                <strong>Filename:</strong> {{ shared_item.original_filename }}
+            </p>
+            <p style="color: #666;">
+                <strong>Shared:</strong> {{ shared_item.created_at|date:"M d, Y H:i" }}
+            </p>
+        </div>
+        <a href="{% url 'download_file' code=shared_item.access_code %}" class="download-btn">📥 Download File</a>
+        
+    {% elif shared_item.item_type == 'url' %}
+        <h2>🔗 URL Link</h2>
+        <div style="background: #f8f9fa; padding: 30px; border-radius: 10px; margin: 20px 0;">
+            <p style="font-size: 18px; color: #333; word-break: break-all;">
+                {{ shared_item.url }}
+            </p>
+        </div>
+        <a href="{{ shared_item.url }}" target="_blank" class="url-link">🌐 Open Link</a>
+    {% endif %}
+</div>
+
+<div style="text-align: center; margin-top: 40px;">
+    <a href="{% url 'home' %}" class="btn">Share Something</a>
+</div>
+
+<div class="info-box" style="margin-top: 30px;">
+    <strong>⏰ Expires:</strong> This content will be available for 2 days from when it was shared.
+</div>
+{% endblock %}

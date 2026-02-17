@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Enter Access Code - File Share{% endblock %}
+
+{% block content %}
+<h1>🔐 Enter Access Code</h1>
+
+<p style="text-align: center; color: #666; margin-bottom: 30px;">
+    You are accessing from a different network. Please enter the 4-digit code to view the content.
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="id_access_code">4-Digit Access Code</label>
+        <input type="text" id="id_access_code" name="access_code" maxlength="4" placeholder="Enter code (e.g., 1234)" required style="text-align: center; font-size: 24px; letter-spacing: 10px;">
+        {% if form.access_code.errors %}
+            <div class="error">{{ form.access_code.errors.0 }}</div>
+        {% endif %}
+    </div>
+    
+    <button type="submit" class="btn">Verify Code</button>
+</form>
+
+<div class="info-box">
+    <strong>💡 Tip:</strong> Ask the person who shared the content for the 4-digit code. Codes are valid for 2 days.
+</div>
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="{% url 'home' %}" style="color: #667eea; text-decoration: none;">← Back to Home</a>
+</div>
+{% endblock %}
