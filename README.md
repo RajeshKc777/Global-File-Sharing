@@ -1,108 +1,157 @@
-# File Sharing Website
+# 🌐 Global File Sharing
 
-A Django-based file sharing application that allows users to share files, photos, and URLs with two access modes:
-- **Same WiFi Network**: Direct access without code
-- **Different Locations**: 4-digit access code required
+A Django-based file sharing application that enables seamless sharing of files, photos, and URLs across different networks with smart access control.
 
-## Features
+## ✨ Features
 
-- 📁 Share files (any type)
-- 🖼️ Share photos with preview
-- 🔗 Share URLs
-- 🔐 4-digit access code generation
-- ⏰ Auto-expiry after 2 days
-- 📱 Responsive design
+- 📁 **File Sharing** - Share any file type
+- 🖼️ **Photo Sharing** - Upload and preview images
+- 🔗 **URL Sharing** - Share web links
+- 🏠 **Local Network Browsing** - View all shared items on same WiFi
+- 🔐 **Smart Access Control** - Auto-detects same network vs remote access
+- 🔢 **4-Digit Code** - Secure access for remote users
+- ⏰ **Auto-Expiry** - Files automatically expire after 2 days
+- 📱 **Responsive Design** - Works on all devices
 
-## Installation & Setup
+## 🚀 Quick Start
 
-1. **Activate Virtual Environment**
+### Prerequisites
+- Python 3.8+
+- pip
+
+### Installation
+
+1. **Clone the repository**
    ```bash
-   venv\Scripts\activate
+   git clone https://github.com/RajeshKc777/Global-File-Sharing.git
+   cd Global-File-Sharing
    ```
 
-2. **Install Dependencies**
+2. **Create virtual environment** (optional but recommended)
    ```bash
-   pip install django pillow
+   python -m venv venv
+   venv\Scripts\activate  # Windows
+   source venv/bin/activate  # Linux/Mac
    ```
 
-3. **Run Migrations**
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Run migrations**
    ```bash
    python manage.py migrate
    ```
 
-4. **Start Server**
+5. **Start the server**
    ```bash
    python manage.py runserver
    ```
 
-5. **Access the Application**
-   Open browser at: http://127.0.0.1:8000/
+6. **Access the application**
+   ```
+   http://127.0.0.1:8000/
+   ```
 
-## How to Use
+## 📖 How to Use
 
 ### Sharing Content
-1. Go to the home page
-2. Select what you want to share (File, Photo, or URL)
-3. Upload/enter your content
-4. Click "Share Now"
-5. Your 4-digit access code will be displayed
 
-### Accessing Content
+1. Navigate to the home page
+2. Select content type (File/Photo/URL)
+3. Upload or enter your content
+4. Click "Share Now"
+5. Get your unique 4-digit access code
+
+### Accessing Shared Content
 
 **Same WiFi Network:**
-- Click the access link directly
-- No code required
+- Browse all local shares at `/local/`
+- Click any item to access directly (no code needed)
 
-**Different Location:**
-- Go to the access link
+**Different Network:**
+- Use the provided access link
 - Enter the 4-digit code when prompted
-- View/download the content
+- View or download the content
 
-## Project Structure
+## 🏗️ Project Structure
 
 ```
-file sharing website/
-├── fileshare/              # Django project settings
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-├── files/                    # Main application
-│   ├── models.py            # SharedItem model
-│   ├── views.py             # Business logic
-│   ├── forms.py             # Forms
-│   └── urls.py              # App URLs
-├── templates/               # HTML templates
-│   ├── base.html
-│   ├── home.html
-│   ├── share_result.html
-│   ├── verify_code.html
-│   └── access_content.html
-├── media/uploads/           # Uploaded files storage
-├── db.sqlite3              # SQLite database
-└── manage.py               # Django management
+Global-File-Sharing/
+├── files/                  # Main Django app
+│   ├── models.py          # SharedItem model
+│   ├── views.py           # View logic
+│   ├── forms.py           # Form handling
+│   └── urls.py            # App URLs
+├── fileshare/             # Project settings
+│   ├── settings.py        # Configuration
+│   ├── urls.py            # Root URLs
+│   └── wsgi.py            # WSGI config
+├── templates/             # HTML templates
+│   ├── home.html          # Upload page
+│   ├── local_shares.html  # Local network view
+│   ├── share_result.html  # Success page
+│   ├── verify_code.html   # Code entry
+│   └── access_content.html # Content display
+├── media/uploads/         # File storage
+├── manage.py              # Django CLI
+├── requirements.txt       # Dependencies
+└── README.md             # Documentation
 ```
 
-## Technical Details
+## 🔧 Technical Stack
 
-- **Framework**: Django 5.2.11
-- **Database**: SQLite3
-- **Image Support**: Pillow 12.1.1
-- **Storage**: Local filesystem (media/uploads/)
-- **Session**: Used for code verification
-- **Expiry**: 2 days from creation
+- **Framework:** Django 5.1.4
+- **Database:** SQLite3
+- **Image Processing:** Pillow 11.0.0
+- **Storage:** Local filesystem
+- **Session Management:** Django sessions
 
-## URLs
+## 🌐 API Endpoints
 
-- `/` - Home page (share form)
-- `/share/<code>/` - Share result page
-- `/verify/` - Code verification page
-- `/access/<code>/` - Access content page
-- `/download/<code>/` - Download file endpoint
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/` | GET/POST | Home page & upload |
+| `/share/<code>/` | GET | Share result page |
+| `/verify/` | POST | Code verification |
+| `/access/<code>/` | GET | Access content |
+| `/download/<code>/` | GET | Download file |
+| `/local/` | GET | Browse local shares |
 
-## Security Notes
+## 🔒 Security Features
 
-- Files expire after 2 days automatically
-- Access codes are 4-digit random numbers
-- Same network detection based on IP comparison
-- Session-based verification for remote access
-- Development server only - not for production
+- 4-digit random access codes
+- IP-based network detection
+- Session-based verification
+- Automatic file expiry (2 days)
+- Secure file handling
+
+## ⚙️ Configuration
+
+Edit `fileshare/settings.py` for:
+- Database settings
+- Media file location
+- Session timeout
+- Allowed hosts
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📝 License
+
+This project is open source and available under the MIT License.
+
+## 👤 Author
+
+**Rajesh KC**
+- GitHub: [@RajeshKc777](https://github.com/RajeshKc777)
+
+## 🐛 Issues
+
+Found a bug? Please open an issue on GitHub.
+
+## ⚠️ Note
+
+This application is designed for development/local network use. For production deployment, additional security measures and configurations are required.
